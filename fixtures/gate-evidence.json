@@ -1,0 +1,11 @@
+{
+  "metric_ci_lower": 0.12,
+  "metric_threshold": 0.05,
+  "delta_sharpe": 0.18,
+  "slippage_reduction_bps": 4,
+  "p_values": [0.01, 0.02, 0.04],
+  "sample_days": 90,
+  "min_sample_days": 30,
+  "alpha": 0.05,
+  "multiple_testing_mode": "holm"
+}

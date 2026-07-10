@@ -1,0 +1,34 @@
+name: Apex Backtest Check
+description: Run bounded backtest overfitting diagnostics and publish receipt-backed results without exposing strategy source.
+author: Apex (smartapex.uk)
+
+branding:
+  icon: activity
+  color: blue
+
+inputs:
+  returns-file:
+    description: Path to a JSON array of per-period returns, or an object with a returns array.
+    required: true
+  n-trials:
+    description: Number of strategy variants or trials considered during selection.
+    required: false
+    default: "1"
+  gate-evidence-file:
+    description: Optional path to a strategy-gatekeeper JSON evidence object.
+    required: false
+    default: ""
+
+outputs:
+  decision:
+    description: The advisory PASS, WATCH, SKIP, or ERROR decision.
+  receipt-url:
+    description: Public Apex verification receipt URL for the primary diagnostic.
+  cite-as:
+    description: Receipt-backed citation line suitable for reports and pull requests.
+  status:
+    description: report_only completion status.
+
+runs:
+  using: node20
+  main: dist/index.js

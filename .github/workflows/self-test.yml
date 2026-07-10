@@ -1,0 +1,35 @@
+name: Apex Backtest Check self-test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: npm test
+      - name: Run Apex report-only check
+        id: apex
+        uses: ./
+        with:
+          returns-file: fixtures/returns.json
+          n-trials: "12"
+          gate-evidence-file: fixtures/gate-evidence.json
+      - name: Confirm report-only outputs
+        env:
+          APEX_STATUS: ${{ steps.apex.outputs.status }}
+          APEX_RECEIPT_URL: ${{ steps.apex.outputs.receipt-url }}
+        run: |
+          test "$APEX_STATUS" = "completed_report_only"
+          case "$APEX_RECEIPT_URL" in
+            https://api.smartapex.uk/v1/receipts/*) ;;
+            *) echo "Missing bounded receipt URL" >&2; exit 1 ;;
+          esac

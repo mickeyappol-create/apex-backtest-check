@@ -1,0 +1,13 @@
+{
+  "name": "apex-backtest-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thin GitHub Action client for receipt-backed Apex backtest diagnostics.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
