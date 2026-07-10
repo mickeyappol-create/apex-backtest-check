@@ -30,5 +30,5 @@ outputs:
     description: report_only completion status.
 
 runs:
-  using: node20
+  using: node24
   main: dist/index.js
